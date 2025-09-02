@@ -7,14 +7,14 @@ concurrency: release
 on:
   schedule:
     - cron: '0 20 * * sun'
-  workflow_dispatch:
+  workflow_dispatch: null
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
   release:
     name: Create Release
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions: write-all
     outputs:
       timestamp: ${{ steps.timestamp.outputs.time }}
@@ -98,7 +98,7 @@ jobs:
             tileset_dir: gfx/PenAndPaper
             compose_args: --use-all
     name: ${{ matrix.name }}
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions: write-all
     steps:
       - name: Install Dependencies
